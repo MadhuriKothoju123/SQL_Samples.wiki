@@ -22,3 +22,6 @@ DROP → delete objects
 
 TRUNCATE → delete all rows quickly
 ```
+
+
+<img width="1050" height="608" alt="image" src="https://github.com/user-attachments/assets/6c9e9733-65d6-41e6-8015-dd82abb0be1d" />
