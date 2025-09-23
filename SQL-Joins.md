@@ -52,3 +52,17 @@ RIGHT JOIN departments d
 
 <img width="890" height="521" alt="image" src="https://github.com/user-attachments/assets/272d7a35-894c-46c6-88fd-691b2cc63d63" />
 
+## FULL OUTER JOIN (FULL JOIN)
+* Returns all rows from both tables.
+
+* Non-matching rows from either table appear as NULL.
+
+``` sql
+SELECT e.employee_id, e.name, d.department_name
+FROM employees e
+FULL OUTER JOIN departments d
+ON e.department_id = d.department_id;
+```
+<img width="703" height="554" alt="image" src="https://github.com/user-attachments/assets/f77ef35f-5579-4e96-8be6-a58c740c4ef6" />
+<img width="872" height="306" alt="image" src="https://github.com/user-attachments/assets/3087ed59-3b2f-4736-b3da-71c89fabe87e" />
+
