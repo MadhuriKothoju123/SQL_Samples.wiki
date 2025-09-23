@@ -59,7 +59,7 @@ Unlike Primary Key, a table can have multiple UNIQUE constraints.|
 
 CREATE TABLE employees (
     employee_id SERIAL PRIMARY KEY,
-    email VARCHAR(100) UNIQUE
+    email VARCHAR(100## ) UNIQUE
 );
 
 
@@ -77,3 +77,32 @@ CREATE TABLE employee_project_assignment (
 );
 
 ```
+## SQL Clauses
+
+``` sql
+-- SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT(Execution Flow)
+
+SELECT
+     m.employee_id AS manager_id,
+    m.full_name AS manager_name,
+    COUNT(e.employee_id) AS team_size,
+    SUM(s.net_salary) AS total_team_salary,
+    AVG(s.net_salary) AS avg_salary
+FROM
+    employees e
+JOIN
+    salaries s ON e.employee_id = s.employee_id
+	JOIN
+    employees m ON e.reporting_to_id = m.employee_id
+WHERE
+    s.net_salary > 50000           -- only employees earning more than 50k
+GROUP BY
+    m.employee_id, m.full_name
+HAVING
+    SUM(s.net_salary) > 150000     -- only managers whose team total salary > 150k
+ORDER BY
+    total_team_salary DESC
+LIMIT 5;  
+
+```
+
